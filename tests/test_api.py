@@ -84,6 +84,14 @@ def test_the_key_stays_out_of_messages():
     assert "secret" not in repr(edinet.Client("secret"))
 
 
+def test_the_document_id_is_escaped_in_the_url():
+    sent = []
+    client, answers = _client(b"PK", sent=sent)
+    with answers:
+        client.download("S1 /Ａ\n")
+    assert sent[0][0].startswith("https://api.edinet-fsa.go.jp/api/v2/documents/S1%20%2F%EF%BC%A1%0A?type=1&")
+
+
 def test_requests_are_spaced():
     client = edinet.Client("secret", interval=4)
     slept = []
