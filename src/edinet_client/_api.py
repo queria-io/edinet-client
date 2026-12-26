@@ -6,7 +6,7 @@ import time
 from dataclasses import dataclass, field
 from datetime import date
 from urllib.error import HTTPError
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 from . import _http
 
@@ -85,7 +85,7 @@ class Client:
         ``type``: 1 the ZIP with the XBRL, 2 the PDF, 3 the attachments, 4 the English
         documents, 5 the CSV made from the XBRL.
         """
-        raw = self._get(f"documents/{doc_id}", type=str(type))
+        raw = self._get(f"documents/{quote(doc_id, safe='')}", type=str(type))
         if raw is None or raw.startswith((b"PK", b"%PDF")):
             return raw
         try:
